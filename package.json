@@ -1,0 +1,87 @@
+{
+  "name": "pawajs-vscode",
+  "displayName": "pawajs-vscode",
+  "publisher": "Allwell Oriso-owubo Owupele",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/pawajs-vscode.git"
+  },
+  "icon": "image/pawajs.png",
+  "description": "for pawajs app",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pawajs-vscode.helloWorld",
+        "title": "Hello World"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "typescript",
+        "path": "./src/snippets/snippets.code-snippets.json"
+      },
+      {
+        "language": "javascript",
+        "path": "./src/snippets/snippets.code-snippets.json"
+      }
+    ],
+    "grammars": [
+      {
+        "path": "./src/syntaxes/pawa.tmLanguage.json",
+        "scopeName": "inline.pawa",
+        "injectTo": [
+          "source.ts",
+          "source.js"
+        ]
+      }
+    ],
+    "html": {
+      "customData": [
+        "./src/pawa.html-data.json"
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/js-beautify": "^1.14.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.9.1",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.2",
+    "eslint": "^9.39.2",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "js-beautify": "^1.15.4",
+    "node-html-parser": "^7.1.0"
+  }
+}

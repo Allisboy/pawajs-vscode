@@ -1,0 +1,179 @@
+{
+    "scopeName": "inline.pawa",
+    "injectionSelector": "L:source.ts -comment -string, L:source.js -comment -string",
+    "patterns": [
+        { "include": "#pawa-template" }
+    ],
+    "repository": {
+        "pawa-template": {
+            "name": "meta.template.pawa",
+            "begin": "(html)(`)",
+            "beginCaptures": {
+                "1": { "name": "entity.name.function.pawa" },
+                "2": { "name": "punctuation.definition.string.pawa" }
+            },
+            "end": "`",
+            "endCaptures": {
+                "0": { "name": "punctuation.definition.string.pawa" }
+            },
+            "patterns": [
+                { "include": "#pawa-expression" },
+                { "include": "#pawa-directive" },
+                { "include": "#pawa-event" },
+                { "include": "#pawa-component-tag" },
+                { "include": "#pawa-crm-attribute" },
+                { "include": "#pawa-special-attribute" },
+                { "include": "#html-tag" }
+            ]
+        },
+
+        "pawa-expression": {
+            "comment": "@{expression} reactive binding",
+            "name": "meta.embedded.pawa",
+            "begin": "@{",
+            "end": "}",
+            "beginCaptures": {
+                "0": { "name": "punctuation.definition.pawa.expression" }
+            },
+            "endCaptures": {
+                "0": { "name": "punctuation.definition.pawa.expression" }
+            },
+            "patterns": [
+                { "include": "source.ts" },
+                { "include": "source.js" }
+            ]
+        },
+
+        "pawa-directive": {
+            "comment": "PawaJS structural directives",
+            "patterns": [
+                {
+                    "comment": "if / else-if with value",
+                    "match": "\\b(if|else-if|switch|case|key|for-each|mount|unmount|ref|is-exit|s-default|else)\\b(?=\\s*=)",
+                    "name": "keyword.control.pawa"
+                },
+                {
+                    "comment": "boolean directives — no value",
+                    "match": "\\b(else|s-default|is-exit|pawa-avoid|s-pawa-avoid)\\b",
+                    "name": "keyword.control.pawa"
+                },
+                {
+                    "comment": "state- inline state declaration",
+                    "match": "\\bstate-[a-zA-Z][a-zA-Z0-9_-]*\\b",
+                    "name": "variable.language.pawa"
+                },
+                {
+                    "comment": "after-[ms] timer directive",
+                    "match": "\\bafter-\\[\\d+\\]\\b",
+                    "name": "support.function.pawa"
+                },
+                {
+                    "comment": "every-[ms] interval directive",
+                    "match": "\\bevery-\\[\\d+\\]\\b",
+                    "name": "support.function.pawa"
+                }
+            ]
+        },
+
+        "pawa-event": {
+            "comment": "on-event.modifier directives",
+            "patterns": [
+                {
+                    "comment": "full event with modifiers on-click.prevent.stop",
+                    "match": "(on-|out-)([a-zA-Z][a-zA-Z0-9-]*)((?:\\.[a-zA-Z0-9\\[\\]-]+)*)",
+                    "captures": {
+                        "1": { "name": "storage.type.pawa" },
+                        "2": { "name": "entity.name.function.pawa" },
+                        "3": { "name": "support.type.pawa" }
+                    }
+                }
+            ]
+        },
+
+        "pawa-component-tag": {
+            "comment": "PawaJS registered components — hyphenated custom tags",
+            "patterns": [
+                {
+                    "comment": "opening component tag <d-button",
+                    "match": "(<)(d-[a-zA-Z][a-zA-Z0-9-]*|[a-z][a-z0-9]*-[a-z][a-zA-Z0-9-]*)",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.tag.pawa" },
+                        "2": { "name": "entity.name.tag.pawa" }
+                    }
+                },
+                {
+                    "comment": "closing component tag </d-button>",
+                    "match": "(</)([a-z][a-zA-Z0-9]*-[a-zA-Z0-9-]+)(>)",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.tag.pawa" },
+                        "2": { "name": "entity.name.tag.pawa" },
+                        "3": { "name": "punctuation.definition.tag.pawa" }
+                    }
+                },
+                {
+                    "comment": "as-child special component",
+                    "match": "(</?)(as-child)(>?)",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.tag.pawa" },
+                        "2": { "name": "entity.name.tag.pawa keyword.control.pawa" },
+                        "3": { "name": "punctuation.definition.tag.pawa" }
+                    }
+                }
+            ]
+        },
+
+        "pawa-special-attribute": {
+            "comment": "PawaJS special attributes",
+            "patterns": [
+                {
+                    "comment": "-- forwardProps target",
+                    "match": "\\s(--)\\s",
+                    "captures": {
+                        "1": { "name": "keyword.operator.pawa" }
+                    }
+                },
+                {
+                    "comment": "p:c CRM marker",
+                    "match": "\\bp:c\\b",
+                    "name": "comment.block.pawa"
+                },
+                {
+                    "comment": "@shorthand reactive attribute",
+                    "match": "@[a-zA-Z][a-zA-Z0-9-]*(?==)",
+                    "name": "variable.language.pawa"
+                }
+            ]
+        },
+
+        "pawa-crm-attribute": {
+            "comment": "CRM continuation attributes — de-emphasize",
+            "match": "\\b(c-c-|c-at-|c-\\$-|c-t|c-if-|c-for|c-key-|c-sw-)[^\\s\"'>]*",
+            "name": "comment.line.pawa"
+        },
+
+        "html-tag": {
+            "comment": "Standard HTML inside pawa template",
+            "patterns": [
+                {
+                    "comment": "opening/closing native HTML tags",
+                    "match": "(</?)(\\b(?:div|span|p|a|button|input|form|label|ul|ol|li|nav|main|section|article|header|footer|h[1-6]|img|svg|path|circle|rect|polyline|textarea|select|option|table|tr|td|th|pre|code|strong|em|br|hr)\\b)(/?|>)?",
+                    "captures": {
+                        "1": { "name": "punctuation.definition.tag.html" },
+                        "2": { "name": "entity.name.tag.html" },
+                        "3": { "name": "punctuation.definition.tag.html" }
+                    }
+                },
+                {
+                    "comment": "HTML attributes",
+                    "match": "\\b(class|id|style|href|src|type|value|placeholder|name|aria-[a-z-]+|data-[a-z-]+|role|tabindex|disabled|required|readonly|checked|selected|multiple|for|action|method|target|rel|alt|title|width|height|viewBox|fill|stroke|xmlns)\\b",
+                    "name": "entity.other.attribute-name.html"
+                },
+                {
+                    "comment": "attribute strings",
+                    "match": "\"[^\"]*\"|'[^']*'",
+                    "name": "string.quoted.html"
+                }
+            ]
+        }
+    }
+}

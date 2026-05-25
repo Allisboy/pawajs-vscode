@@ -1,0 +1,62 @@
+{
+  "Pawa Component": {
+    "prefix": "pcomp",
+    "body": [
+      "import { html } from 'pawajs'",
+      "export const ${1:MyComponent} = ({ children }) => {",
+      "    return html`",
+      "        <div class=\"$2\">",
+      "            \\${children}",
+      "        </div>",
+      "    `",
+      "}"
+    ],
+    "description": "Create a new PawaJS component"
+  },
+  "Pawa Component ts": {
+    "prefix": "pcomp-ts",
+    "body": [
+      "import { html } from 'pawajs'",
+      "export const ${1:MyComponent} = ({ children }:{children:string}) => {",
+      "    return html`",
+      "        <div class=\"$2\">",
+      "            \\${children}",
+      "        </div>",
+      "    `",
+      "}"
+    ],
+    "description": "Create a new PawaJS component"
+  },
+  "Pawa State": {
+    "prefix": "pstate",
+    "body": "const ${1:name} = \\$state(${2:initialValue})",
+    "description": "Initialize PawaJS state"
+  },
+  "Pawa Effect": {
+    "prefix": "peffect",
+    "body": [
+      "runEffect(() => {",
+      "    $0",
+      "})"
+    ],
+    "description": "Run a reactive effect in PawaJS"
+  },
+  "Pawa useInsert": {
+    "prefix": "pinsert",
+    "body": "useInsert({ ${1:variable} })",
+    "description": "Insert variables into the template scope"
+  },
+  "Pawa Context": {
+    "prefix": "pcontext",
+    "body": [
+      "const ${1:MyContext} = setContext()",
+      "const use${1:MyContext} = () => useContext(${1:MyContext})"
+    ],
+    "description": "Create and export a PawaJS context"
+  },
+  "Pawa Register": {
+    "prefix": "pregis",
+    "body": "RegisterComponent(${1:Component})",
+    "description": "Register a PawaJS component"
+  }
+}
